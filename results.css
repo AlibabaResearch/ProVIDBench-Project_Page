@@ -1,0 +1,178 @@
+/* Overall gains and Table 2 */
+#results h2{font-size:34px}
+#results h3{font:700 25px/1.15 var(--serif);letter-spacing:-.02em;margin:0}
+#gains{display:grid;grid-template-columns:1fr 1fr;gap:14px 6%;margin:25px 0 32px}
+#gains h3{grid-column:1/-1}
+.gain-panel h4,.analysis-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gain-panel h4{font-size:16px;letter-spacing:0;margin:0 0 8px}
+.gain-panel strong{color:var(--rust);font:700 26px/1.25 var(--serif);white-space:nowrap}
+.gain-panel small{font:700 13px Lato,sans-serif}
+.gain-line{display:grid;align-items:center;grid-template-columns:134px 1fr 50px;gap:12px;line-height:1.9;font-size:15px}
+.gain-line b,.glpo-table td{font:500 14px var(--mono);text-align:right}
+.gain-line i,.glpo-table i{display:block;height:10px;background:#efeee9;border-radius:2px}
+.gain-line i::before,.glpo-table i::before{content:"";display:block;height:100%;width:var(--length);background:#98a6b4;border-radius:2px}
+#results .ours{font-weight:700;color:var(--rust)}
+#results .ours i::before,#scores .ours i{background:var(--accent)}
+#scores .row:first-child,.glpo-table thead th{
+  text-transform:none;letter-spacing:0;font:700 14px Lato,sans-serif;color:var(--muted)
+}
+#scores .row:first-child{border-block:1px solid var(--line)}
+#scores .row.human{border-top:1px solid var(--line);margin-top:5px;padding-top:14px}
+#scores .human i{background:#444850}
+#scores .row .plot-scale,.plot-scale{
+  display:flex;align-items:center;justify-content:space-between;gap:0;
+  font:400 11px var(--mono);color:var(--muted);min-width:0
+}
+.plot-scale>span{width:0;display:flex;justify-content:center}
+.plot-scale>span:first-child{justify-content:flex-start}
+.plot-scale>span:last-child{justify-content:flex-end}
+#results #show-all{margin-top:8px}
+#metric-note,.analysis-note{color:var(--muted);font-size:14px;line-height:1.5}
+
+/* Counts share one zero-based axis. Each segment's percentage uses its own row total. */
+#additional{margin-top:42px}
+.analysis-heading{padding-bottom:14px;border-bottom:1px solid var(--line)}
+#analysis{margin-top:22px}
+#analysis h4{font-size:18px;font-weight:700;margin:0 0 4px;letter-spacing:0}
+/* Figure 6. The wider measure belongs to the figure alone. */
+.generator-plots{
+  --plot-width:min(1320px,92vw);
+  --names:clamp(112px,9.7vw,140px);
+  --gutter:clamp(23px,2.4vw,34px);
+  --bar-height:21px;
+  --row-height:33px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter);
+  width:var(--plot-width);margin:23px calc((100% - var(--plot-width)) / 2) 0;
+  padding-inline:var(--names) 12px;color:#29343f;font:400 14px/1.2 Lato,Arial,sans-serif
+}
+.generator-panel{min-width:0;container-type:inline-size}
+.generator-panel h5{
+  margin:0 0 2px;font-size:clamp(15px,5cqi,19px);font-weight:700;letter-spacing:0
+}
+.generator-row{position:relative;display:flex;align-items:center}
+.generator-name{position:absolute;left:calc(-1 * var(--names));font-size:clamp(13px,4.4cqi,17px)}
+.generator-panel:not(:first-child) .generator-name{display:none}
+.generator-track{
+  display:flex;position:relative;align-items:center;width:100%;
+  font-size:clamp(10.5px,3.95cqi,14px);font-weight:400;color:#20303b
+}
+.generator-total{flex:none;margin-left:clamp(3px,1.45cqi,6px)}
+.generator-row.highlighted::before{
+  content:"";position:absolute;inset:0 calc(-.5 * var(--gutter));background:#eeeae1;pointer-events:none
+}
+.generator-panel:first-child .highlighted::before{left:calc(-1 * var(--names))}
+.generator-panel:last-child .highlighted::before{right:0}
+
+/* The visible mark occupies the middle 21 pixels of a taller hit target. */
+.segment{
+  display:grid;grid-template: "bar" var(--bar-height) / 100%;align-content:center;
+  flex-shrink:0;min-width:0;height:var(--row-height);scroll-margin-top:160px
+}
+.segment::before,.segment .share{grid-area:bar;pointer-events:none}
+.segment::before{content:"";box-sizing:border-box}
+.segment .share{display:block;place-self:center;line-height:1;letter-spacing:-.01em}
+.segment.compact .share{letter-spacing:-.025em;font-variant-numeric:proportional-nums}
+@container (max-width:330px){
+  .segment.compact .share{transform:scaleX(.88)}
+}
+.segment.active-segment::before,.segment:focus-visible::before{outline:1px solid var(--ink);outline-offset:0}
+.segment:focus-visible{outline-offset:-1px;outline-width:2px}
+[data-panel="category"] .segment::before,[data-panel="category"] .category-key i{
+  background:color-mix(in srgb,var(--color) 68%,white)
+}
+[data-panel="category"] .segment::before,[data-panel="domain"] .segment::before{border-right:1px solid white}
+[data-panel="duration"] .segment::before,[data-panel="duration"] .category-key i{
+  border:1px solid var(--color);
+  background:repeating-linear-gradient(135deg,white 0 4px,color-mix(in srgb,var(--color) 55%,white) 4.5px 5px,white 5.5px 6px)
+}
+[data-panel="duration"] .segment+.segment::before{border-left:0}
+[data-panel="domain"] .segment::before{background:linear-gradient(to right,var(--from),var(--to))}
+[data-panel="domain"] .category-key i{background:var(--color);border-color:#352c27}
+.generator-axis{border-top:1px solid #8c97a1;color:#53616e;text-align:center;font-size:clamp(12px,4cqi,15px)}
+.generator-axis .plot-scale{
+  color:inherit;padding-top:6px;font:inherit;font-size:clamp(10.5px,3.7cqi,13.5px)
+}
+.generator-axis .plot-scale span{position:relative;justify-content:center}
+.generator-axis .plot-scale span::before{
+  content:"";position:absolute;bottom:calc(100% + 2px);height:4px;width:1px;background:#8c97a1
+}
+.generator-axis>span:last-child{display:block;margin-top:-2px}
+.category-key{
+  display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.6cqi,12px);
+  color:#29343f;margin-top:9px;font-size:clamp(10px,3.85cqi,13px)
+}
+.category-key span{display:inline-flex;align-items:center;gap:clamp(3px,1cqi,5px);white-space:nowrap}
+.category-key i{width:1.1em;height:.8em;border:1px solid #53616e;flex:none}
+.segment-tip{
+  display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);z-index:2;
+  background:#22262b;color:white;font:13px/1.45 Lato,sans-serif;padding:7px 12px;border-radius:4px;
+  width:max-content;max-width:min(320px,calc(100% + 24px));pointer-events:none;text-align:center
+}
+.segment-tip small{display:block;font-size:12px;color:#e6ebf2;max-width:230px;margin:2px auto 0}
+.active-segment .segment-tip{display:block}
+
+@media(max-width:960px){
+  .generator-plots{
+    --names:130px;--row-height:36px;grid-template-columns:1fr;gap:26px
+  }
+  .generator-panel:not(:first-child) .generator-name{display:block}
+  .generator-panel h5{font-size:17px}
+  .generator-name{font-size:15px}
+  .generator-panel .generator-row.highlighted::before{left:calc(-1 * var(--names));right:0}
+  .segment-tip{max-width:min(320px,100%)}
+}
+@media(max-width:590px){
+  .generator-plots{--names:0px;--row-height:38px;gap:23px;padding-right:0}
+  .generator-panel h5{margin-bottom:8px}
+  .generator-row{display:block}
+  .generator-name{position:relative;display:block;padding-top:4px;font-size:13px}
+  .generator-track{font-size:clamp(11px,3.9cqi,14px)}
+  .generator-panel .generator-row.highlighted::before{inset:0 -4px}
+  .generator-axis .plot-scale span:first-child{justify-content:flex-start}
+  .generator-axis .plot-scale span:last-child{justify-content:flex-end}
+  .generator-axis .plot-scale span:first-child::before{left:0}
+  .generator-axis .plot-scale span:last-child::before{right:0}
+}
+.analysis-note{margin-top:14px}
+.glpo-table{width:100%;border-collapse:collapse;margin-top:16px;table-layout:fixed}
+.glpo-table th,.glpo-table td{padding:11px 0;border-bottom:1px solid var(--line);text-align:right}
+.glpo-table th:first-child{text-align:left;width:30%}
+.glpo-table tbody th{font-size:15px;font-weight:inherit}
+.glpo-table td div{display:grid;grid-template-columns:1fr 50px;gap:12px;align-items:center;padding-left:12%}
+
+@media(max-width:900px){
+  #gains{gap:16px 4%}
+  .gain-line{grid-template-columns:118px 1fr 45px;gap:8px;font-size:14px}
+}
+@media(max-width:780px){
+  #results h2{font-size:27px}
+  #results h3{font-size:22px}
+  #gains{grid-template-columns:1fr;margin:18px 0 24px}
+  .gain-panel h4{font-size:15px;margin-bottom:4px}
+  .gain-panel strong{font-size:23px}
+  .gain-line b,.glpo-table td{font-size:13px}
+  #scores .row:not(:first-child){row-gap:1px;line-height:1.2;padding:8px 0}
+  #scores .row .type{display:block;grid-column:1;grid-row:2;font-size:11px}
+  #scores .row .track{grid-column:2;grid-row:1/3}
+  #scores .row [role=cell]:last-child{grid-column:3;grid-row:1/3}
+  #scores .row:first-child,.glpo-table thead th{font-size:12px}
+  #scores .row .plot-scale,.plot-scale{font-size:10px}
+  .glpo-table td div{padding-left:5%;gap:6px}
+}
+@media(max-width:590px){
+  .analysis-heading{align-items:flex-start;flex-direction:column}
+  .analysis-heading .switch{align-self:stretch}
+  .analysis-heading button{flex:1;font-size:14px}
+  #analysis h4{font-size:17px}
+  #analysis>p{font-size:14px}
+  #metric-note,#scope-note{font-size:13px}
+  .glpo-table th:first-child{width:35%}
+  .glpo-table tbody th{font-size:13px;line-height:1.25}
+  .glpo-table td div{display:flex;flex-direction:column-reverse;align-items:flex-end;padding-left:12%}
+  .glpo-table i{width:100%;height:6px}
+}
+@media(max-width:450px){
+  #scores .plot-scale span:nth-child(even){display:none}
+  #results .filters .switch button{padding-inline:8px}
+  #results .filters select{padding-left:6px;font-size:12px}
+}

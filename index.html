@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProVIDBench · Diagnosing Commonsense Violations in Generated Video</title>
+  <meta name="description" content="Explore 180 generated videos and 633 expert annotations through ProVIDBench, a benchmark for fine-grained video issue diagnosis across four production domains.">
+  <meta name="theme-color" content="#14161a">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rings.css">
+  <link rel="stylesheet" href="results.css">
+  <link rel="stylesheet" href="qualitative.css">
+  <script defer src="release.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="research.js"></script>
+  <script defer src="rings.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="qualitative-data.js"></script>
+  <script defer src="qualitative.js"></script>
+  <script defer src="results.js"></script>
+</head>
+<body>
+  <a class="skip" href="#examples">Skip to videos</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-flow" viewBox="0 0 28 16"><path d="M1 8H26M20 2L26 8L20 14"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 13c0-5 3-8 9-9v3c-3 .8-4.2 2.2-4.3 4H11v9H2zm11 0c0-5 3-8 9-9v3c-3 .8-4.2 2.2-4.3 4H22v9h-9z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="i-soon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16q0 2 2 2h12q2 0 2-2V9zM13 2v7h7m-12 4h8m-8 4h6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.41-4.04-1.41-.54-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.48 11.48 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.38.82 1.11.82 2.24v3.28c0 .32.21.7.83.58A12.01 12.01 0 0 0 12 0Z"/></symbol>
+    <symbol id="i-hf" viewBox="0 0 32 32">
+      <circle cx="16" cy="14" r="12.7" fill="#ffcf30" stroke="#ecac15" stroke-width="1.4"/>
+      <g fill="#342a37" stroke="none"><circle cx="11.3" cy="11" r="1.65"/><circle cx="20.7" cy="11" r="1.65"/><path d="M10.5 15q5.5 2.2 11 0c-1.7 7.4-9.2 7.4-11 0Z"/></g>
+      <path stroke="#eb9026" stroke-width="2" d="M7 14h1m16 0h1"/>
+      <g fill="#ffdb53" stroke="#d79c17" stroke-width="1.1"><path id="hand" d="m5 25-3-1q-2-1 0-2l3 .3L1.6 20q-1.5-2 1-2l3.7 2-2.6-3.4q-.6-2 1.5-1.3l4.8 5.3.3-2q.7-1.6 1.7.2l2.2 6.6q-2.1 5.8-9.2-.4Z"/><use href="#hand" transform="translate(32) scale(-1 1)"/></g>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4q0-1.5 1.5-.7l13 8q1 .7 0 1.4l-13 8Q6 21.5 6 20z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.8"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 11V9q0-4 4-4h12l-3-3m3 3-3 3m5 5v2q0 4-4 4H5l3-3m-3 3 3 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+
+  <header>
+    <div class="navbar">
+      <a class="brand" href="#overview">ProVIDBench</a>
+      <nav id="navigation" aria-label="Page sections">
+        <a href="#examples">Examples</a><a href="#benchmark">Benchmark</a><a href="#prompts">Prompts</a>
+        <a href="#construction">Dataset</a><a href="#method">Method</a><a href="#results" data-start="#comparison">Results</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#citation" class="cite button"><svg><use href="#i-quote"/></svg>Cite</a>
+        <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="overview">
+    <section class="hero" aria-labelledby="title">
+      <picture class="wall" aria-hidden="true">
+        <source media="(max-width:700px)" srcset="assets/wall-mobile.webp">
+        <img fetchpriority="high" alt="" src="assets/wall.webp">
+      </picture>
+      <h1 id="title">ProVIDBench</h1>
+      <p class="paper-title">Beyond Simplified Scenarios: Diagnosing Commonsense<br class="desktop-break"> Violations in Production-Oriented Video Generation</p>
+      <div class="authors">
+        <div class="trio"><span>Shubo Lin<sup>1,2</sup></span><span>Yuyang Wanyan<sup>3</sup></span><span>Shanshan Zhao<sup>3</sup></span></div>
+        <div class="trio"><span>Shiyin Lu<sup>3</sup></span><span>Weiming Hu<sup>1,2</sup></span><span>Qing-Guo Chen<sup>3</sup></span></div>
+        <div class="trio"><span>Zhao Xu<sup>3</sup></span><span>Weihua Luo<sup>3</sup></span><span>Jin Gao<sup>1,2</sup></span></div>
+      </div>
+      <p class="affiliations"><span><sup>1</sup>CASIA</span><span><sup>2</sup>UCAS</span><span><sup>3</sup>ATH-MaaS, Alibaba Group</span></p>
+      <div class="resources">
+        <a id="paper" class="button dark" role="link" aria-disabled="true"><svg><use href="#i-doc"/></svg><span>Paper</span></a>
+        <button class="button" data-resource="github"><svg><use href="#i-github"/></svg>Code</button>
+        <button class="button" data-resource="dataset"><svg class="face"><use href="#i-hf"/></svg>Dataset</button>
+        <button class="button" data-resource="weights"><svg class="face"><use href="#i-hf"/></svg>Model</button>
+      </div>
+    </section>
+
+    <section id="examples" class="wide" aria-label="Examples from the four production domains">
+      <div class="strip">
+        <button class="frame" data-slug="illusion" aria-haspopup="dialog">
+          <span class="preview">
+            <img src="assets/previews/illusion.webp" alt="">
+            <video muted playsinline loop preload="none" aria-hidden="true">
+              <source src="assets/previews/illusion.mp4" type='video/mp4; codecs="avc1.64001F"'>
+              <source src="assets/previews/illusion.webm" type="video/webm">
+            </video>
+          </span>
+          <img src="assets/art/film.svg" alt="Film">
+        </button>
+        <button class="frame" data-slug="blizzard" aria-haspopup="dialog">
+          <span class="preview">
+            <img src="assets/previews/blizzard.webp" alt="">
+            <video muted playsinline loop preload="none" aria-hidden="true">
+              <source src="assets/previews/blizzard.mp4" type='video/mp4; codecs="avc1.64001E"'>
+              <source src="assets/previews/blizzard.webm" type="video/webm">
+            </video>
+          </span>
+          <img src="assets/art/advertising.svg" alt="Advertising">
+        </button>
+        <button class="frame" data-slug="arena" aria-haspopup="dialog">
+          <span class="preview">
+            <img src="assets/previews/arena.webp" alt="">
+            <video muted playsinline loop preload="none" aria-hidden="true">
+              <source src="assets/previews/arena.mp4" type='video/mp4; codecs="avc1.64001E"'>
+              <source src="assets/previews/arena.webm" type="video/webm">
+            </video>
+          </span>
+          <img src="assets/art/animation.svg" alt="Animation &amp; Game">
+        </button>
+        <button class="frame" data-slug="porcelain" aria-haspopup="dialog">
+          <span class="preview">
+            <img src="assets/previews/porcelain.webp" alt="">
+            <video muted playsinline loop preload="none" aria-hidden="true">
+              <source src="assets/previews/porcelain.mp4" type='video/mp4; codecs="avc1.64001F"'>
+              <source src="assets/previews/porcelain.webm" type="video/webm">
+            </video>
+          </span>
+          <img src="assets/art/education.svg" alt="Education">
+        </button>
+      </div>
+      <template id="more-examples">
+        <button class="frame" data-slug="chase" aria-haspopup="dialog">
+          <span class="preview">
+            <img src="assets/previews/chase.webp" alt="">
+            <video muted playsinline loop preload="none" aria-hidden="true">
+              <source src="assets/previews/chase.mp4" type='video/mp4; codecs="avc1.64001E"'>
+              <source src="assets/previews/chase.webm" type="video/webm">
+            </video>
+          </span>
+          <img src="assets/art/film.svg" alt="Film">
+        </button>
+        <button class="frame" data-slug="jersey" aria-haspopup="dialog">
+          <span class="preview">
+            <img src="assets/previews/jersey.webp" alt="">
+            <video muted playsinline loop preload="none" aria-hidden="true">
+              <source src="assets/previews/jersey.mp4" type='video/mp4; codecs="avc1.64001E"'>
+              <source src="assets/previews/jersey.webm" type="video/webm">
+            </video>
+          </span>
+          <img src="assets/art/advertising.svg" alt="Advertising">
+        </button>
+        <button class="frame" data-slug="oasis" aria-haspopup="dialog">
+          <span class="preview">
+            <img src="assets/previews/oasis.webp" alt="">
+            <video muted playsinline loop preload="none" aria-hidden="true">
+              <source src="assets/previews/oasis.mp4" type='video/mp4; codecs="avc1.64001F"'>
+              <source src="assets/previews/oasis.webm" type="video/webm">
+            </video>
+          </span>
+          <img src="assets/art/animation.svg" alt="Animation &amp; Game">
+        </button>
+        <button class="frame" data-slug="noodles" aria-haspopup="dialog">
+          <span class="preview">
+            <img src="assets/previews/noodles.webp" alt="">
+            <video muted playsinline loop preload="none" aria-hidden="true">
+              <source src="assets/previews/noodles.mp4" type='video/mp4; codecs="avc1.64001F"'>
+              <source src="assets/previews/noodles.webm" type="video/webm">
+            </video>
+          </span>
+          <img src="assets/art/education.svg" alt="Education">
+        </button>
+      </template>
+      <div class="step">
+        <button class="motion" aria-label="Pause previews"><svg><use href="#i-pause"/></svg></button>
+        <button class="back" aria-label="Previous set"><svg><use href="#i-left"/></svg></button>
+        <span aria-live="polite" id="set-index">1 / 2</span>
+        <button class="next" aria-label="Next set"><svg><use href="#i-right"/></svg></button>
+      </div>
+    </section>
+    <dl class="stats wide" aria-label="Dataset scale">
+      <div><dt>Source footage</dt><dd>900+ <small>hrs</small></dd></div>
+      <div><dt>Segmented clips</dt><dd>67,993</dd></div>
+      <div><dt>Avg. words per prompt</dt><dd>1.4K</dd></div>
+      <div><dt>Training videos</dt><dd>3,124</dd></div>
+      <div><dt>Human-annotated issues</dt><dd>633</dd></div>
+    </dl>
+    <p id="abstract" class="wrap definition"><strong>ProVIDBench</strong> is a benchmark for locating and explaining commonsense violations in videos generated from multi-shot scripts.</p>
+
+    <section id="benchmark" class="wrap section">
+      <h2>Issue localization and annotation</h2>
+      <p class="lead">Experts describe each issue, assign a category, and mark its start and end times.</p>
+      <div id="evidence" aria-label="Four issue categories and 15 subcategories"></div>
+    </section>
+
+    <section id="prompts" class="wrap section">
+      <h2>Designing multi-shot prompts</h2>
+      <p class="lead">Prompts define recurring characters, props, and settings, then specify each shot’s action, camera motion, and viewpoint.</p>
+
+      <article id="teaser" class="prompt-case">
+        <div class="case-header">
+          <div>
+            <h3>Camera motion and viewpoints</h3>
+            <p>Film · Mediterranean Summer Car Chase <span>10 shots · 1,397 words</span></p>
+          </div>
+          <button class="text-link" id="prompt" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-doc"/></svg>Read full prompt</button>
+        </div>
+        <div class="cinema">
+          <video id="chase" preload="none" playsinline muted data-poster="assets/stills/wide.jpeg" aria-label="Mediterranean summer car chase"></video>
+          <div class="slate">Seedance 2.5</div>
+          <button id="teaser-play" aria-label="Play chase"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <div class="transport-line">
+            <button id="chase-toggle" aria-label="Play chase"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+            <span id="readout">00:00</span>
+            <div class="cuebar"><input aria-label="Chase playback time" type="range" min="0" max="30.042" step=".01" value="0"></div>
+            <span>00:30</span>
+            <button id="chase-expand" aria-label="Open full video with annotations"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+        <div class="teaser-notes">
+          <span>Generated frames · Camera motion and viewpoints summarized from the prompt</span>
+          <button id="inspect"><i></i>4 annotated issues <svg aria-hidden="true"><use href="#i-out"/></svg></button>
+        </div>
+        <div id="shots" aria-label="Jump to a camera view"></div>
+      </article>
+
+      <article class="prompt-case">
+        <div class="case-header">
+          <div>
+            <h3>Character and prop continuity</h3>
+            <p>Advertising · Blizzard Movie Night <span>7 shots · 1,458 words</span></p>
+          </div>
+          <button class="text-link" id="ad-prompt" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-doc"/></svg>Read full prompt</button>
+        </div>
+        <div class="teaser-notes story-label">
+          <span id="story-label">Storyboard · Shots 2, 4 &amp; 6</span>
+          <button id="ad-watch" class="text-link" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch generated video</button>
+        </div>
+        <div class="story" aria-labelledby="story-label">
+          <figure>
+            <img loading="lazy" src="assets/art/ad1.webp" alt="Three snow-covered guests at the door">
+            <figcaption><span>Shot 02 · Character references</span>The curly-haired <strong>guest in the red beret</strong> holds a <strong>puppy</strong>.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/art/ad2.webp" alt="The host takes a bottle of chocolate milk from the fridge">
+            <figcaption><span>Shot 04 · Product identity</span>The host lifts a <strong>yellow-labeled bottle</strong> of chocolate milk.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/art/ad3.webp" alt="The friends gather around a table in the living room">
+            <figcaption><span>Shot 06 · Cross-shot continuity</span>The <strong>guest in the red beret</strong>, <strong>puppy</strong>, and <strong>yellow-labeled bottle</strong> reappear in the living room.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section id="construction" class="section">
+      <div class="wrap">
+        <h2>Building ProVIDBench and ProVID-Train</h2>
+        <p class="lead">We rewrote selected clips as multi-shot scripts. Training and evaluation prompts share no source clips.</p>
+        <div class="funnel" aria-label="Source video selection">
+          <div><img loading="lazy" alt="" src="assets/art/stage1.webp"><b>900+ hrs</b>Source footage<svg aria-hidden="true"><use href="#i-flow"/></svg></div>
+          <div><img loading="lazy" alt="" src="assets/art/segment.webp"><b>67,993</b>Segmented clips<svg aria-hidden="true"><use href="#i-flow"/></svg></div>
+          <div><img loading="lazy" alt="" src="assets/art/filter.webp"><b>34,253</b>After motion and aesthetic filtering<svg aria-hidden="true"><use href="#i-flow"/></svg></div>
+          <div><img loading="lazy" alt="" src="assets/art/stage2.webp"><b>1,838</b>Multi-shot prompts</div>
+        </div>
+        <svg class="dataset-branch" aria-hidden="true" viewBox="0 0 1000 52" preserveAspectRatio="none">
+          <path vector-effect="non-scaling-stroke" d="M875 1V10Q875 18 867 18H245.5Q237.5 18 237.5 26V44M762.5 18V44"/>
+          <path class="to-bench" vector-effect="non-scaling-stroke" d="M232.5 39L237.5 44L242.5 39"/>
+          <path class="to-train" vector-effect="non-scaling-stroke" d="M757.5 39L762.5 44L767.5 39"/>
+        </svg>
+        <div class="splits">
+          <div>
+            <h3>ProVIDBench <span>Evaluation</span></h3>
+            <p>60 prompts × 3 generators → 180 videos</p>
+            Experts annotated 633 issues across 17,088 frames sampled at 4 fps.
+          </div>
+          <div>
+            <h3>ProVID-Train <span>Training</span></h3>
+            <p>1,778 prompts → 3,124 videos</p>
+            ProVIDScope automatically annotated over 17.8 hours of generated video.
+          </div>
+        </div>
+        <button class="text-link" data-figure="pipeline">Full pipeline <svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+      </div>
+    </section>
+
+    <section id="method" class="wrap section">
+      <h2>From ProVIDScope to ProVIDCritic-9B</h2>
+      <p class="lead"><strong>ProVIDScope</strong> uses multiple agents to detect and verify violations. We use its annotations to train <strong>ProVIDCritic-9B</strong>, a single model that locates and describes violations in one response.</p>
+      <div class="subheading"><h3>How ProVIDScope verifies an issue</h3><button class="text-link" data-figure="scope">Agent workflow <svg aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+      <div class="scope-grid">
+        <figure>
+          <button class="photo" aria-label="Play the floating bottle example"><img loading="lazy" src="assets/stills/bottle-b.jpeg" width="854" height="480" alt="A second bottle hangs in the air"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <figcaption><span class="meta">14.87–16.13 s</span> A second bottle floats beside the man’s hand.</figcaption>
+        </figure>
+        <ol class="stages">
+          <li>
+            <img loading="lazy" alt="" src="assets/art/detection.webp">
+            <div>
+              <h4>Detection</h4>
+              <p>ProVIDScope scans the full video at 4&nbsp;fps in four passes, each targeting a different issue category.</p>
+            </div>
+          </li>
+          <li>
+            <img loading="lazy" alt="" src="assets/art/verification.webp">
+            <div>
+              <h4>Verification</h4>
+              <p>For uncertain cases, the verifier reviews a local clip at 10&nbsp;fps.</p>
+              <em>“What, if anything, supports the second bottle?”</em>
+            </div>
+          </li>
+          <li>
+            <img loading="lazy" alt="" src="assets/art/refinement.webp">
+            <div>
+              <h4>Refinement</h4>
+              <p>If the evidence is inconclusive, the agent revises the description or time interval and requests another review.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <figure class="transfer">
+        <div class="distillation" aria-label="Training ProVIDCritic-9B with annotations from ProVIDScope">
+          <div><img loading="lazy" src="assets/art/agents.webp" alt=""><div><b>ProVIDScope</b><span>Multi-agent diagnosis</span></div></div>
+          <div class="arrow">Annotations</div>
+          <div><img loading="lazy" src="assets/art/records.webp" alt=""><div><b>ProVID-Train</b><span>3,124 annotated videos</span></div></div>
+          <div class="arrow">SFT + GLPO</div>
+          <div><img loading="lazy" src="assets/art/robot.webp" alt=""><div><b>ProVIDCritic-9B</b><span>Direct video diagnosis</span></div></div>
+        </div>
+        <figcaption>We fine-tune Qwen3.5-9B on ProVID-Train, then apply Global–Local Policy Optimization (GLPO) with video- and issue-level rewards.</figcaption>
+      </figure>
+    </section>
+
+    <section id="comparison" class="wrap section">
+      <h2>Qualitative results</h2>
+      <div class="case-picker" role="group" aria-label="Comparison video">
+        <button data-compare="mech" data-ratio="854/480" aria-pressed="true">
+          <img src="assets/previews/mech.webp" alt="" loading="lazy">
+          <span>Mech Passenger<small>Animation &amp; Game · Wan 3.0</small></span>
+        </button>
+        <button data-compare="mug" data-ratio="854/480" aria-pressed="false">
+          <img src="assets/previews/mug.webp" alt="" loading="lazy">
+          <span>Blizzard Movie Night<small>Advertising · Seedance 2.5</small></span>
+        </button>
+        <button data-compare="lacquer" data-ratio="854/480" aria-pressed="false">
+          <img src="assets/previews/lacquer.webp" alt="" loading="lazy">
+          <span>Lacquerware Restoration<small>Education · Wan 3.0</small></span>
+        </button>
+        <button data-compare="wedding" data-ratio="980/416" aria-pressed="false">
+          <img src="assets/previews/wedding.webp" alt="" loading="lazy">
+          <span>A Dog’s Lifetime<small>Advertising · Wan 3.0</small></span>
+        </button>
+        <button data-compare="geometry" data-ratio="854/480" aria-pressed="false">
+          <img src="assets/previews/geometry.webp" alt="" loading="lazy">
+          <span>Radius or Diameter?<small>Education · Seedance 2.5</small></span>
+        </button>
+      </div>
+      <div class="compare">
+        <div>
+          <div class="review"><video muted loop playsinline preload="none" id="review" aria-label="Selected diagnosis excerpt"></video>
+            <button id="review-toggle" aria-label="Play excerpt"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+            <button id="review-open" aria-label="Open full video and annotations" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+          </div>
+          <div id="review-frames" role="group" aria-label="Mug appearance" hidden>
+            <button type="button" aria-pressed="false">Before</button>
+            <button type="button" aria-pressed="false">After</button>
+          </div>
+          <button id="truth" aria-haspopup="dialog"></button>
+        </div>
+        <div class="diagnoses">
+          <div class="prediction-heading">
+            <h3>Model predictions</h3>
+            <span class="interval-key"><span>Expert</span><span>Model clip</span></span>
+          </div>
+          <div id="predictions"></div>
+        </div>
+      </div>
+    </section>
+    <section id="results" class="wrap section">
+      <h2>Quantitative results</h2>
+      <div id="gains"></div>
+      <div class="chart">
+        <div class="chart-toolbar">
+          <div>
+            <h3>ProVIDBench scores</h3>
+            <span id="scope-note"></span>
+          </div>
+          <div class="filters">
+            <label class="select"><select id="domain" aria-label="Evaluation subset">
+              <option value="12">Overall</option><option value="2">Film</option><option value="4">Advertising</option><option value="6">Education</option><option value="8">Animation &amp; Game</option><option value="10">Salient issues</option>
+            </select><svg><use href="#i-down"/></svg></label>
+            <div class="switch" role="group" aria-label="Evaluation metric">
+              <button data-metric="F1" aria-pressed="true">F1</button>
+              <button data-metric="m-tIoU" aria-pressed="false">m-tIoU</button>
+            </div>
+          </div>
+        </div>
+        <div role="table" id="scores" aria-label="Model scores"></div>
+        <button id="show-all" class="text-link" aria-expanded="false" aria-controls="scores"></button>
+      </div>
+      <p class="note" id="metric-note"></p>
+      <div id="additional"></div>
+    </section>
+    <section class="wrap section" id="citation">
+      <div class="cite-heading"><h2>Citation</h2>
+        <button id="copy" class="button"><svg><use href="#i-copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+      </div>
+      <pre><code id="bibtex">@misc{lin2026providbench,
+  title  = {Beyond Simplified Scenarios: Diagnosing Commonsense Violations in Production-Oriented Video Generation},
+  author = {Lin, Shubo and Wanyan, Yuyang and Zhao, Shanshan and Lu, Shiyin and Hu, Weiming and Chen, Qing-Guo and Xu, Zhao and Luo, Weihua and Gao, Jin},
+  year   = {2026},
+  note   = {Manuscript}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#overview">ProVIDBench</a><a href="#overview">Back to top <svg><use href="#i-up"/></svg></a></footer>
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="round close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <h2 id="info-title"></h2><div id="info-content"></div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="case-title">
+    <div class="viewer-head">
+      <div><div id="case-id"></div><h2 id="case-title"></h2></div>
+      <button class="round close" aria-label="Close video"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="sources" hidden>
+      <div role="group" aria-label="Annotation or prediction source"></div>
+      <select aria-label="Annotation or prediction source"></select>
+    </div>
+    <div class="viewer-body">
+      <div>
+        <div class="screen">
+          <video preload="none" id="player" playsinline muted aria-label="Selected benchmark video"></video>
+          <button class="big-play" aria-label="Play video"><svg><use href="#i-play"/></svg></button>
+        </div>
+        <div class="player-controls">
+          <button id="play" aria-label="Play video"><svg><use href="#i-play"/></svg></button>
+          <span id="time"></span>
+          <div class="timeline">
+            <i></i><input type="range" value="0" min="0" max="30" step=".01" aria-label="Video time">
+          </div>
+          <button id="rate" title="Change playback speed" aria-label="Change playback speed">1×</button>
+          <button id="full" aria-label="Fullscreen"><svg><use href="#i-expand"/></svg></button>
+        </div>
+        <div class="modes">
+          <button id="loop" aria-pressed="true"><svg><use href="#i-loop"/></svg>Loop issue</button>
+          <button id="entire" aria-pressed="false"><svg><use href="#i-play"/></svg>Full video</button>
+        </div>
+      </div>
+      <div class="issues">
+        <div class="issue-heading">
+          <h3>Selected human annotations</h3>
+          <div id="issue-steps" hidden>
+            <button aria-label="Previous issue"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+            <span aria-live="polite"></span>
+            <button aria-label="Next issue"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div id="annotations"></div>
+      </div>
+    </div>
+    <div class="viewer-foot"><button class="back"><svg><use href="#i-left"/></svg>Previous</button><span></span><button class="next">Next<svg><use href="#i-right"/></svg></button></div>
+  </dialog>
+</body>
+</html>
